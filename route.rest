@@ -1,0 +1,22 @@
+# Health check
+GET http://localhost:3000/health
+
+###
+# List blogs
+GET http://localhost:3000/blogs
+
+###
+# Create blog
+POST http://localhost:3000/blogs
+
+###
+# Get a single blog (replace {{id}} with a real _id from the create response)
+GET http://localhost:3000/blogs/1
+
+###
+# Update blog
+PUT http://localhost:3000/blogs/15
+
+###
+# Delete blog
+DELETE http://localhost:3000/blogs/15

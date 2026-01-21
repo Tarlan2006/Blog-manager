@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+      
+        <h1>Blog Management </h1>
+        
+      </div>
+      <div class="hero-actions">
+        <button id="refresh-button" class="button button-outline">Refresh</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Create</p>
+            <h2>New Blog</h2>
+          </div>
+        </div>
+        <form id="create-form" class="stack">
+          <label>
+            <span>Title</span>
+            <input id="create-title" name="title" type="text" placeholder="A concise headline" required>
+          </label>
+          <label>
+            <span>Author</span>
+            <input id="create-author" name="author" type="text" placeholder="Your name (optional)">
+          </label>
+          <label>
+            <span>Content</span>
+            <textarea id="create-content" name="content" rows="5" placeholder="What do you want to share?" required></textarea>
+          </label>
+          <button type="submit" class="button">Publish</button>
+        </form>
+      </section>
+
+      <section class="panel" id="update-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Update</p>
+            <h2>Edit Blog</h2>
+          </div>
+          <span class="chip" id="editing-chip">No post selected</span>
+        </div>
+        <form id="update-form" class="stack" aria-live="polite">
+          <label>
+            <span>Title</span>
+            <input id="update-title" name="title" type="text" placeholder="Select a blog to edit" disabled required>
+          </label>
+          <label>
+            <span>Author</span>
+            <input id="update-author" name="author" type="text" placeholder="Select a blog to edit" disabled>
+          </label>
+          <label>
+            <span>Content</span>
+            <textarea id="update-content" name="content" rows="5" placeholder="Select a blog to edit" disabled required></textarea>
+          </label>
+          <div class="row">
+            <button type="submit" class="button" id="update-submit" disabled>Save changes</button>
+            <button type="button" class="button button-ghost" id="cancel-edit" disabled>Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel panel-wide">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Browse</p>
+            <h2>Current Blogs</h2>
+          </div>
+        </div>
+        <div id="blog-list" class="blog-list" aria-live="polite">
+          <p class="muted">Loading blogs…</p>
+        </div>
+      </section>
+    </main>
+    <div id="status" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="app.js"></script>
+  
+</body>
+</html>
