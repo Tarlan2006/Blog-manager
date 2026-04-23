@@ -1,0 +1,1 @@
+A full-stack blog management application built with Node.js and JavaScript. Implements CRUD functionality for creating, editing, and deleting blog posts. Demonstrates backend logic, routing, and data handling in a real-world web application.
